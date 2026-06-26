@@ -1,0 +1,41 @@
+:root { color: #f8efe2; background: #0b1020; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.09); color: #fff7e8; border-radius: 16px; padding: .85rem 1rem; cursor: pointer; transition: transform .16s ease, background .16s ease; }
+button:hover { transform: translateY(-2px); background: rgba(255,255,255,.16); }
+main { width: min(1180px, calc(100% - 28px)); margin: 0 auto; padding: 28px 0 42px; }
+.hero { display: grid; grid-template-columns: 1.4fr .8fr; gap: 18px; align-items: stretch; }
+.eyebrow { color: #f6c678; letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; }
+h1 { margin: .1rem 0; font-size: clamp(2.2rem, 7vw, 5.5rem); line-height: .92; letter-spacing: -.07em; }
+.lead { color: #d9c7b5; font-size: 1.08rem; max-width: 720px; }
+.seedBox, .weirdPanel, .panels article { border: 1px solid rgba(255,255,255,.13); background: linear-gradient(150deg, rgba(255,255,255,.11), rgba(255,255,255,.04)); border-radius: 24px; padding: 16px; box-shadow: 0 22px 50px rgba(0,0,0,.28); }
+.seedBox { display: grid; gap: 12px; }
+label { display: grid; gap: 8px; color: #f6c678; }
+input { width: 100%; border: 1px solid rgba(255,255,255,.16); color: #fff; background: rgba(0,0,0,.25); border-radius: 14px; padding: .75rem .9rem; }
+.controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; }
+.controls button { min-height: 92px; text-align: left; display: grid; align-content: center; gap: 7px; }
+.controls span { color: #d7c1ad; font-size: .86rem; }
+.weirdPanel { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; margin-bottom: 18px; }
+.stageWrap { border-radius: 30px; padding: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.metrics { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 12px; }
+.metrics span { border-radius: 999px; padding: .45rem .7rem; background: rgba(0,0,0,.28); color: #f6d69d; }
+.room { position: relative; min-height: 620px; overflow: hidden; border-radius: 24px; border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 0 80px rgba(0,0,0,.55); }
+.floorGrid { position: absolute; inset: 0; opacity: .3; background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 42px 42px; transform: perspective(500px) rotateX(55deg) scale(1.8); transform-origin: bottom; }
+.furniture { position: absolute; width: 132px; min-height: 104px; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 8px; text-align: center; border-radius: 26px; background: rgba(20, 22, 35, .66); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); transition: left .45s ease, top .45s ease; }
+.furniture b { font-size: 2.5rem; z-index: 2; }
+.furniture small { color: #ffe2a2; z-index: 2; }
+.furniture em { font-style: normal; font-size: .72rem; color: #d9c7b5; z-index: 2; }
+.ghost { position: absolute; inset: 10px; display: grid; place-items: center; opacity: .2; border: 1px dashed #fff4ca; border-radius: 20px; font-size: 2.3rem; }
+.footprint { position: absolute; transform: translate(-50%, -50%) rotate(-10deg); filter: drop-shadow(0 0 10px #ffd36a); animation: stepIn .55s ease both; z-index: 4; }
+.footprint small { display: block; min-width: 84px; color: #fff1bc; font-size: .68rem; text-shadow: 0 1px 10px #000; }
+.bubble { position: absolute; width: 230px; transform: translate(-50%, -100%); margin: 0; padding: 10px 12px; border-radius: 18px 18px 18px 4px; background: rgba(255, 246, 218, .92); color: #2a1f1f; box-shadow: 0 16px 28px rgba(0,0,0,.25); z-index: 6; }
+.bubble strong { display: block; color: #7d3c12; }
+.panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+h2 { margin: 0 0 8px; font-size: 1rem; color: #ffd98d; }
+ul { padding-left: 1.1rem; margin: 0; color: #ead8c8; }
+.private { color: #ffc9d4; }
+footer { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-top: 18px; color: #c9b8a7; }
+code { overflow-wrap: anywhere; }
+@keyframes stepIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-25deg); } to { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-10deg); } }
+@media (max-width: 850px) { .hero, .weirdPanel, .panels, .controls { grid-template-columns: 1fr; } .room { min-height: 720px; } }
